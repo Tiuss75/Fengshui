@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aplikasi Feng Shui & Kecocokan Lengkap</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --card: #ffffff;
+      --muted: #6c757d;
+      --accent: #212529;
+      --primary: #4361ee;
+      --secondary: #3f37c9;
+      --success: #4cc9f0;
+      --danger: #f72585;
+      --warning: #fca311;
+      --info: #4895ef;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+      color: var(--accent);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+      padding: 20px 0;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      border-radius: 12px;
+      box-shadow: 0 10px 20px rgba(67, 97, 238, 0.15);
+      color: white;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 18px;
+      font-weight: 300;
+      opacity: 0.9;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      padding: 25px;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-title i {
+      font-size: 24px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    input[type="date"],
+    select,
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: 1px solid #e0e0e0;
+      font-size: 15px;
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.3s ease;
+      background: #fafafa;
+    }
+
+    input[type="date"]:focus,
+    select:focus,
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+    }
+
+    .row {
+      display: flex;
+      gap: 12px;
+      margin-top: 15px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 500;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(67, 97, 238, 0.25);
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(67, 97, 238, 0.35);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button.secondary {
+      background: linear-gradient(to right, #6c757d, #5a6268);
+    }
+
+    button.success {
+      background: linear-gradient(to right, #4cc9f0, #4895ef);
+    }
+
+    button.warning {
+      background: linear-gradient(to right, #fca311, #fb8500);
+    }
+
+    button.danger {
+      background: linear-gradient(to right, #f72585, #b5179e);
+    }
+
+    .small {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    th, td {
+      padding: 12px 10px;
+      text-align: left;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    th {
+      font-weight: 600;
+      color: var(--primary);
+      font-size: 14px;
+    }
+
+    .compass {
+      width: 100%;
+      height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 15px 0;
+    }
+
+    .result-title {
+      font-weight: 600;
+      margin-top: 15px;
+      font-size: 18px;
+      color: var(--primary);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: #f0f5ff;
+      margin-right: 8px;
+      margin-bottom: 8px;
+      font-size: 14px;
+      color: var(--primary);
+      font-weight: 500;
+      border: 1px solid #d6e4ff;
+    }
+
+    .badge.success {
+      background: #e6f7ff;
+      color: #1890ff;
+      border-color: #bae7ff;
+    }
+
+    .badge.warning {
+      background: #fffbe6;
+      color: #faad14;
+      border-color: #ffe58f;
+    }
+
+    .badge.danger {
+      background: #fff2f0;
+      color: #ff4d4f;
+      border-color: #ffccc7;
+    }
+
+    .score {
+      font-size: 42px;
+      font-weight: 700;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin: 10px 0;
+    }
+
+    footer {
+      margin-top: 30px;
+      text-align: center;
+      font-size: 14px;
+      color: var(--muted);
+      padding: 20px;
+      border-top: 1px solid #eee;
+    }
+
+    .legend {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+      margin-top: 15px;
+      flex-wrap: wrap;
+    }
+
+    .legend .item {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .swatch {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      border: 1px solid #e6e6e6;
+    }
+
+    .mode-selector {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .mode-btn {
+      padding: 10px 20px;
+      border-radius: 10px;
+      background: #f0f2f5;
+      color: var(--muted);
+      border: 2px solid transparent;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .mode-btn.active {
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      color: white;
+      border-color: var(--primary);
+      box-shadow: 0 4px 10px rgba(67, 97, 238, 0.25);
+    }
+
+    .single-section {
+      display: none;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid #eee;
+    }
+
+    .rejeki-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .rejeki-card {
+      background: #f8f9ff;
+      border-radius: 12px;
+      padding: 15px;
+      border: 1px solid #e0e7ff;
+    }
+
+    .rejeki-card h4 {
+      font-size: 16px;
+      color: var(--primary);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lucky-colors {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .color-swatch {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid white;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 10px;
+      font-weight: bold;
+    }
+
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid #eee;
+      margin-bottom: 15px;
+    }
+
+    .tab {
+      padding: 10px 20px;
+      cursor: pointer;
+      font-weight: 500;
+      color: var(--muted);
+      border-bottom: 3px solid transparent;
+      transition: all 0.3s ease;
+    }
+
+    .tab.active {
+      color: var(--primary);
+      border-bottom: 3px solid var(--primary);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .compatibility-meter {
+      height: 12px;
+      background: #f0f0f0;
+      border-radius: 10px;
+      margin: 15px 0;
+      overflow: hidden;
+    }
+
+    .compatibility-fill {
+      height: 100%;
+      border-radius: 10px;
+      background: linear-gradient(to right, #4cc9f0, #4361ee);
+      transition: width 1s ease;
+    }
+
+    .detail-item {
+      margin-bottom: 15px;
+    }
+
+    .detail-item h4 {
+      font-size: 16px;
+      margin-bottom: 5px;
+      color: var(--primary);
+    }
+
+    .detail-item p {
+      font-size: 15px;
+    }
+
+    .element-icon {
+      display: inline-flex;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      margin-right: 8px;
+      font-weight: bold;
+      color: white;
+      font-size: 12px;
+    }
+
+    .element-kayu {
+      background: #4CAF50;
+    }
+
+    .element-api {
+      background: #F44336;
+    }
+
+    .element-tanah {
+      background: #795548;
+    }
+
+    .element-logam {
+      background: #607D8B;
+    }
+
+    .element-air {
+      background: #2196F3;
+    }
+
+    .kua-detail {
+      background: #f8f9ff;
+      border-radius: 12px;
+      padding: 15px;
+      margin-top: 15px;
+      border: 1px solid #e0e7ff;
+    }
+
+    .kua-detail h4 {
+      font-size: 16px;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .direction-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .direction {
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      background: #e6f7ff;
+      color: #1890ff;
+    }
+
+    .direction.bad {
+      background: #fff2f0;
+      color: #ff4d4f;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Aplikasi Feng Shui & Kecocokan Lengkap</h1>
+      <div class="subtitle">Perhitungan KUA, Shio, Arah Rejeki, Warna Keberuntungan & Kompatibilitas</div>
+    </header>
+
+    <div class="mode-selector">
+      <div class="mode-btn active" data-mode="couple">Mode Pasangan</div>
+      <div class="mode-btn" data-mode="single">Mode Single</div>
+    </div>
+
+    <div class="grid">
+      <div>
+        <div class="card">
+          <div class="card-title">📅 Profil 1</div>
+          <label>Tanggal Lahir</label>
+          <input id="date1" type="date" value="1945-06-11">
+          <label>Jenis Kelamin</label>
+          <select id="gender1">
+            <option value="male">Pria</option>
+            <option value="female">Wanita</option>
+          </select>
+          
+          <div id="profile2-section">
+            <div style="height:20px"></div>
+            <div class="card-title">📅 Profil 2</div>
+            <label>Tanggal Lahir</label>
+            <input id="date2" type="date" value="1990-01-01">
+            <label>Jenis Kelamin</label>
+            <select id="gender2">
+              <option value="male">Pria</option>
+              <option value="female">Wanita</option>
+            </select>
+          </div>
+          
+          <div style="height:15px"></div>
+          <div class="row">
+            <button id="calcBtn">🔮 Hitung & Tampilkan</button>
+            <button id="swapBtn" class="secondary">🔄 Tukar</button>
+            <button id="resetBtn" class="secondary">🔄 Reset</button>
+          </div>
+          
+          <p class="small">Catatan: Perhitungan shio menggunakan tahun kalender. Jika lahir sebelum Imlek (biasanya Jan/Feb), gunakan opsi penyesuaian di bawah.</p>
+          <div style="height:8px"></div>
+          <label><input type="checkbox" id="adjustLunar"> Sesuaikan jika lahir sebelum Tahun Baru Imlek</label>
+        </div>
+
+        <div class="card" style="margin-top:20px">
+          <div class="tabs">
+            <div class="tab active" data-tab="compatibility">Kecocokan</div>
+            <div class="tab" data-tab="rejeki">Rejeki & Keberuntungan</div>
+            <div class="tab" data-tab="detail">Detail Lengkap</div>
+          </div>
+          
+          <div class="tab-content active" id="compatibility-content">
+            <h3>Hasil Kecocokan</h3>
+            <div id="results"></div>
+          </div>
+          
+          <div class="tab-content" id="rejeki-content">
+            <h3>Analisis Rejeki & Keberuntungan</h3>
+            <div id="rejeki-results"></div>
+          </div>
+          
+          <div class="tab-content" id="detail-content">
+            <h3>Detail Lengkap Feng Shui</h3>
+            <div id="detail-results"></div>
+          </div>
+          
+          <div class="action-buttons">
+            <button id="downloadSummaryBtn" class="success">📸 Download JPG Ringkasan</button>
+            <button id="downloadPDFBtn" class="warning">📄 Download PDF Laporan</button>
+            <button id="shareWhatsAppBtn" class="info">📱 Share via WhatsApp</button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="card-title">🧭 Kompas Bagua (Personal)</div>
+          <div class="compass" id="compassSvg"></div>
+          <div class="legend" id="compassLegend">
+            <div class="item"><span class="swatch" style="background:#d1e7dd"></span><span class="small">Arah Baik</span></div>
+            <div class="item"><span class="swatch" style="background:#e2e3e5"></span><span class="small">Arah Biasa</span></div>
+            <div class="item"><span class="swatch" style="background:#f8d7da"></span><span class="small">Arah Buruk</span></div>
+          </div>
+          
+          <div class="row">
+            <button id="downloadCompassBtn" class="success">🖼️ Download Kompas JPG</button>
+            <button id="downloadCompassSVGBtn" class="secondary">📐 Download Kompas SVG</button>
+          </div>
+          
+          <div class="small" style="margin-top:10px">Kompas menandai arah baik untuk rejeki, kesehatan, dan kesejahteraan</div>
+        </div>
+
+        <div class="card" style="margin-top:20px">
+          <div class="card-title">📊 Informasi Detail KUA</div>
+          <table>
+            <thead><tr><th>Kategori</th><th>Info</th></tr></thead>
+            <tbody id="infoTable">
+            </tbody>
+          </table>
+          
+          <div class="kua-detail">
+            <h4>Warna Keberuntungan</h4>
+            <div id="lucky-colors"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="single-section" id="single-results">
+      <div class="card">
+        <div class="card-title">✨ Analisis Single</div>
+        <div id="single-details"></div>
+      </div>
+    </div>
+
+    <footer>
+      <p>Aplikasi Feng Shui & Kecocokan Lengkap © 2023 | Perhitungan berdasarkan metode tradisional KUA dan Shio</p>
+      <p class="small">Disclaimer: Hasil perhitungan hanya untuk referensi dan hiburan semata</p>
+    </footer>
+  </div>
+
+  <script>
+    // Fixed Chinese zodiac mapping
+    const zodiacs = ['Tikus','Sapi','Macan','Kelinci','Naga','Ular','Kuda','Kambing','Monyet','Ayam','Anjing','Babi'];
+    
+    // Lucky colors by element
+    const elementColors = {
+      'Kayu': ['#4CAF50', '#8BC34A', '#CDDC39', '#388E3C'],
+      'Api': ['#F44336', '#E91E63', '#FF9800', '#FF5722'],
+      'Tanah': ['#795548', '#FFC107', '#FF9800', '#8D6E63'],
+      'Logam': ['#607D8B', '#9E9E9E', '#E0E0E0', '#BDBDBD'],
+      'Air': ['#2196F3', '#03A9F4', '#00BCD4', '#3F51B5']
+    };
+    
+    // Element icons
+    const elementIcons = {
+      'Kayu': '🌳',
+      'Api': '🔥',
+      'Tanah': '⛰️',
+      'Logam': '⚙️',
+      'Air': '💧'
+    };
+    
+    // KUA -> element & group & directions
+    const kuaInfo = {
+      1:{element:'Kayu', group:'Timur (East Group)', good:['Timur','Tenggara','Utara','Selatan'], bad:['Barat','Barat Laut','Timur Laut','Barat Daya']},
+      2:{element:'Tanah', group:'Barat (West Group)', good:['Barat','Barat Laut','Timur Laut','Barat Daya'], bad:['Timur','Tenggara','Utara','Selatan']},
+      3:{element:'Tanah', group:'Timur (East Group)', good:['Timur','Tenggara','Utara','Selatan'], bad:['Barat','Barat Laut','Timur Laut','Barat Daya']},
+      4:{element:'Kayu', group:'Timur (East Group)', good:['Timur','Tenggara','Utara','Selatan'], bad:['Barat','Barat Laut','Timur Laut','Barat Daya']},
+      5:{element:'Tanah', group:'Barat (West Group)', good:['Barat','Barat Laut','Timur Laut','Barat Daya'], bad:['Timur','Tenggara','Utara','Selatan']},
+      6:{element:'Logam', group:'Barat (West Group)', good:['Barat','Barat Laut','Timur Laut','Barat Daya'], bad:['Timur','Tenggara','Utara','Selatan']},
+      7:{element:'Logam', group:'Barat (West Group)', good:['Barat Laut','Barat','Timur Laut','Selatan'], bad:['Timur','Utara','Tenggara','Barat Daya']},
+      8:{element:'Tanah', group:'Barat (West Group)', good:['Barat','Barat Laut','Timur Laut','Barat Daya'], bad:['Timur','Tenggara','Utara','Selatan']},
+      9:{element:'Api', group:'Timur (East Group)', good:['Timur','Tenggara','Utara','Selatan'], bad:['Barat','Barat Laut','Timur Laut','Barat Daya']}
+    };
+
+    // Unlucky days by zodiac
+    const unluckyDays = {
+      'Tikus': 'Rabu',
+      'Sapi': 'Selasa',
+      'Macan': 'Sabtu',
+      'Kelinci': 'Jumat',
+      'Naga': 'Kamis',
+      'Ular': 'Senin',
+      'Kuda': 'Minggu',
+      'Kambing': 'Rabu',
+      'Monyet': 'Selasa',
+      'Ayam': 'Sabtu',
+      'Anjing': 'Jumat',
+      'Babi': 'Kamis'
+    };
+
+    let lastSummary = null;
+    let currentMode = 'couple';
+
+    function zodiacForDate(dateStr, adjustLunar){
+      if(!dateStr) return null;
+      const d = new Date(dateStr);
+      let y = d.getFullYear();
+      if(adjustLunar){
+        const m = d.getMonth()+1;
+        if(m<=2){ y = y-1; }
+      }
+      const idx = (y - 1900) % 12;
+      return zodiacs[(idx+12)%12];
+    }
+
+    function computeKua(dateStr, gender){
+      const d = new Date(dateStr);
+      const y = d.getFullYear();
+      const last2 = y % 100;
+      let sum = Math.floor(last2/10) + (last2%10);
+      while(sum>9) sum = Math.floor(sum/10) + (sum%10);
+      if(gender==='male'){
+        const kua = 10 - sum;
+        return kua===0?9:kua;
+      } else {
+        let kua = sum + 5;
+        while(kua>9) kua = Math.floor(kua/10) + (kua%10);
+        return kua===0?9:kua;
+      }
+    }
+
+    function elementForKua(kua){
+      return (kuaInfo[kua] && kuaInfo[kua].element) || 'Tanah';
+    }
+
+    function buildProfileHTML(id, dateStr, gender, adjust){
+      if(!dateStr) return '<div class="small">- Masukkan tanggal lahir -</div>';
+      const zodiac = zodiacForDate(dateStr, adjust);
+      const kua = computeKua(dateStr, gender);
+      const element = elementForKua(kua);
+      const group = kuaInfo[kua] ? kuaInfo[kua].group : 'Barat/Timur';
+      
+      return `<div><strong>Profil ${id}</strong>
+        <div class="small">Tanggal lahir: ${dateStr}</div>
+        <div class="small">Jenis kelamin: ${gender==='male'?'Pria':'Wanita'}</div>
+        <div style="height:8px"></div>
+        <div class="badge">Shio: <strong>${zodiac}</strong></div>
+        <div class="badge">KUA: <strong>${kua}</strong></div>
+        <div class="badge">Elemen KUA: <strong>${element}</strong></div>
+        <div class="badge">Kelompok: <strong>${group}</strong></div>
+      </div>`;
+    }
+
+    function computeCompatibility(p1, p2){
+      let score = 50;
+      if(p1.kua === p2.kua) score += 20;
+      if(p1.element === p2.element) score += 10;
+      const g1 = (p1.kua<=4 || p1.kua===9) ? 'East' : 'West';
+      const g2 = (p2.kua<=4 || p2.kua===9) ? 'East' : 'West';
+      if(g1===g2) score += 10; else score -= 5;
+      const friendlyPairs = [['Kelinci','Kambing'],['Tikus','Naga'],['Kuda','Anjing']];
+      friendlyPairs.forEach(pair=>{
+        if((pair.includes(p1.zodiac) && pair.includes(p2.zodiac))) score+=8;
+      });
+      if(score>100) score=100; if(score<0) score=0;
+      return Math.round(score);
+    }
+
+    function renderCompass(kua){
+      const directions = ['Utara','Timur Laut','Timur','Tenggara','Selatan','Barat Daya','Barat','Barat Laut'];
+      const good = kuaInfo[kua] ? kuaInfo[kua].good : [];
+      const bad = kuaInfo[kua] ? kuaInfo[kua].bad : [];
+      
+      const svg = `
+        <svg viewBox="0 0 200 200" width="220" height="220" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <style> 
+              .dir{font-size:8px;fill:#111;font-weight:500}
+              .good{fill:#d1e7dd}
+              .bad{fill:#f8d7da}
+              .neutral{fill:#e2e3e5}
+            </style>
+          </defs>
+          <rect width="100%" height="100%" fill="#ffffff" rx="8"/>
+          <circle cx="100" cy="100" r="80" fill="#fff" stroke="#e6e6e6" />
+          ${directions.map((d,i)=>{
+            const angle = -90 + i*45; 
+            const x = 100 + Math.cos(angle*Math.PI/180)*60; 
+            const y = 100 + Math.sin(angle*Math.PI/180)*60;
+            let fillClass = 'neutral';
+            if(good.includes(d)) fillClass = 'good';
+            if(bad.includes(d)) fillClass = 'bad';
+            return `<g transform="translate(${x},${y})">
+              <circle r="20" class="${fillClass}" stroke="#e2e8f0"/>
+              <text x="0" y="4" text-anchor="middle" class="dir">${d}</text>
+            </g>`
+          }).join('')}
+          <circle cx="100" cy="100" r="28" fill="#4361ee"/><text x="100" y="104" text-anchor="middle" fill="#fff" font-size="12">KUA ${kua}</text>
+        </svg>
+      `;
+      document.getElementById('compassSvg').innerHTML = svg;
+    }
+
+    function updateInfoTable(k){
+      const el = kuaInfo[k] || {};
+      const rows = [];
+      rows.push(`<tr><td>Elemen</td><td>${el.element||'-'}</td></tr>`);
+      rows.push(`<tr><td>Kelompok</td><td>${el.group||'-'}</td></tr>`);
+      rows.push(`<tr><td>Arah Baik</td><td>${(el.good||[]).join(', ')}</td></tr>`);
+      rows.push(`<tr><td>Arah Buruk</td><td>${(el.bad||[]).join(', ')}</td></tr>`);
+      document.getElementById('infoTable').innerHTML = rows.join('');
+    }
+
+    function renderLuckyColors(element) {
+      const colors = elementColors[element] || ['#4CAF50', '#F44336', '#795548', '#607D8B', '#2196F3'];
+      let html = '<div class="lucky-colors">';
+      colors.forEach(color => {
+        html += `<div class="color-swatch" style="background:${color}"></div>`;
+      });
+      html += '</div>';
+      return html;
+    }
+
+    function renderRejekiAnalysis(profile) {
+      const zodiac = profile.zodiac;
+      const kua = profile.kua;
+      const element = profile.element;
+      
+      return `
+        <div class="rejeki-grid">
+          <div class="rejeki-card">
+            <h4>📈 Arah Rejeki</h4>
+            <p>Berdasarkan KUA ${kua}, arah terbaik untuk rejeki:</p>
+            <div class="direction-list">
+              ${kuaInfo[kua].good.map(dir => `<span class="direction">${dir}</span>`).join('')}
+            </div>
+          </div>
+          
+          <div class="rejeki-card">
+            <h4>⚠️ Arah Buruk</h4>
+            <p>Hindari arah berikut untuk urusan finansial:</p>
+            <div class="direction-list">
+              ${kuaInfo[kua].bad.map(dir => `<span class="direction bad">${dir}</span>`).join('')}
+            </div>
+          </div>
+          
+          <div class="rejeki-card">
+            <h4>🎨 Warna Keberuntungan</h4>
+            <p>Warna yang membawa keberuntungan untuk elemen ${element}:</p>
+            <div class="lucky-colors">
+              ${renderLuckyColors(element)}
+            </div>
+          </div>
+          
+          <div class="rejeki-card">
+            <h4>📆 Hari Apes</h4>
+            <p>Berdasarkan shio ${zodiac}, hari yang kurang menguntungkan:</p>
+            <div class="badge danger">${unluckyDays[zodiac] || 'Tidak ada data'}</div>
+          </div>
+          
+          <div class="rejeki-card">
+            <h4>🙏 Arah Sembahyang</h4>
+            <p>Rekomendasi arah untuk beribadah:</p>
+            <div class="badge success">${kuaInfo[kua].good[0] || 'Timur'}</div>
+          </div>
+          
+          <div class="rejeki-card">
+            <h4>🏠 Arah Rumah</h4>
+            <p>Arah terbaik untuk pintu utama rumah:</p>
+            <div class="badge success">${kuaInfo[kua].good[1] || 'Tenggara'}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDetailAnalysis(profile) {
+      const zodiac = profile.zodiac;
+      const kua = profile.kua;
+      const element = profile.element;
+      
+      return `
+        <div class="detail-item">
+          <h4>🧭 Arah Kesejahteraan</h4>
+          <p>Arah terbaik untuk meningkatkan kesejahteraan finansial adalah ${kuaInfo[kua].good[0]} dan ${kuaInfo[kua].good[1]}. Tempatkan simbol kekayaan di arah ini.</p>
+        </div>
+        
+        <div class="detail-item">
+          <h4>💼 Solusi Karir</h4>
+          <p>Untuk elemen ${element}, fokus pada bidang-bidang yang berhubungan dengan ${getCareerAdvice(element)}. Hindari pekerjaan yang membutuhkan banyak pergerakan ke arah ${kuaInfo[kua].bad[0]}.</p>
+        </div>
+        
+        <div class="detail-item">
+          <h4>❤️ Asmara & Hubungan</h4>
+          <p>Shio ${zodiac} paling cocok dengan ${getCompatibleZodiac(zodiac)}. Untuk meningkatkan hubungan, gunakan warna ${elementColors[element][0]} di kamar tidur.</p>
+        </div>
+        
+        <div class="detail-item">
+          <h4>⚠️ Hal yang Perlu Dihindari</h4>
+          <p>Hindari arah ${kuaInfo[kua].bad.join(', ')} untuk aktivitas penting. Jangan memulai proyek besar pada hari ${unluckyDays[zodiac]}.</p>
+        </div>
+      `;
+    }
+
+    function getCareerAdvice(element) {
+      const advice = {
+        'Kayu': 'pertumbuhan, pendidikan, lingkungan',
+        'Api': 'kepemimpinan, teknologi, hiburan',
+        'Tanah': 'konstruksi, real estate, pertanian',
+        'Logam': 'keuangan, teknik, manajemen',
+        'Air': 'komunikasi, transportasi, pariwisata'
+      };
+      return advice[element] || 'berbagai bidang';
+    }
+
+    function getCompatibleZodiac(zodiac) {
+      const compatible = {
+        'Tikus': 'Naga dan Monyet',
+        'Sapi': 'Ular dan Ayam',
+        'Macan': 'Kuda dan Anjing',
+        'Kelinci': 'Kambing dan Babi',
+        'Naga': 'Tikus dan Monyet',
+        'Ular': 'Sapi dan Ayam',
+        'Kuda': 'Macan dan Anjing',
+        'Kambing': 'Kelinci dan Babi',
+        'Monyet': 'Tikus dan Naga',
+        'Ayam': 'Sapi dan Ular',
+        'Anjing': 'Macan dan Kuda',
+        'Babi': 'Kelinci dan Kambing'
+      };
+      return compatible[zodiac] || 'berbagai shio';
+    }
+
+    function renderSingleAnalysis(profile) {
+      const zodiac = profile.zodiac;
+      const kua = profile.kua;
+      const element = profile.element;
+      
+      return `
+        <div class="rejeki-grid">
+          <div class="rejeki-card">
+            <h4>📊 Profil Diri</h4>
+            <div class="detail-item">
+              <p><strong>Tanggal Lahir:</strong> ${profile.date}</p>
+              <p><strong>Shio:</strong> ${zodiac}</p>
+              <p><strong>KUA:</strong> ${kua}</p>
+              <p><strong>Elemen:</strong> ${element} ${elementIcons[element] || ''}</p>
+            </div>
+          </div>
+          
+          <div class="rejeki-card">
+            <h4>🧭 Arah Penting</h4>
+            <div class="detail-item">
+              <p><strong>Rejeki:</strong> ${kuaInfo[kua].good[0]}, ${kuaInfo[kua].good[1]}</p>
+              <p><strong>Sembahyang:</strong> ${kuaInfo[kua].good[0]}</p>
+              <p><strong>Rumah:</strong> ${kuaInfo[kua].good[1]}</p>
+              <p><strong>Hindari:</strong> ${kuaInfo[kua].bad[0]}, ${kuaInfo[kua].bad[1]}</p>
+            </div>
+          </div>
+          
+          <div class="rejeki-card">
+            <h4>🎨 Warna & Elemen</h4>
+            <div class="detail-item">
+              <p>Warna keberuntungan untuk elemen ${element}:</p>
+              <div class="lucky-colors">
+                ${renderLuckyColors(element)}
+              </div>
+            </div>
+          </div>
+          
+          <div class="rejeki-card">
+            <h4>📆 Hari & Waktu</h4>
+            <div class="detail-item">
+              <p><strong>Hari Apes:</strong> ${unluckyDays[zodiac] || 'Tidak ada data'}</p>
+              <p><strong>Waktu Produktif:</strong> Pagi hari (06:00-10:00)</p>
+              <p><strong>Bulan Keberuntungan:</strong> Bulan kelahiran</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="detail-item" style="margin-top:20px">
+          <h4>💡 Tips Rejeki & Karir</h4>
+          <p>Untuk meningkatkan rejeki, fokus pada bidang ${getCareerAdvice(element)}. Manfaatkan arah ${kuaInfo[kua].good[0]} untuk meja kerja atau area bisnis. Gunakan aksesoris berwarna ${elementColors[element][0]} untuk menarik energi positif.</p>
+        </div>
+      `;
+    }
+
+    function calculateAndDisplay() {
+      const date1 = document.getElementById('date1').value;
+      const date2 = document.getElementById('date2').value;
+      const gender1 = document.getElementById('gender1').value;
+      const gender2 = document.getElementById('gender2').value;
+      const adjust = document.getElementById('adjustLunar').checked;
+      
+      const profile1 = {
+        date: date1,
+        gender: gender1,
+        zodiac: zodiacForDate(date1, adjust),
+        kua: computeKua(date1, gender1),
+        element: elementForKua(computeKua(date1, gender1))
+      };
+      
+      if (currentMode === 'couple') {
+        const profile2 = {
+          date: date2,
+          gender: gender2,
+          zodiac: zodiacForDate(date2, adjust),
+          kua: computeKua(date2, gender2),
+          element: elementForKua(computeKua(date2, gender2))
+        };
+        
+        const p1html = buildProfileHTML(1, date1, gender1, adjust);
+        const p2html = buildProfileHTML(2, date2, gender2, adjust);
+        
+        const score = computeCompatibility(profile1, profile2);
+        const verdict = score>=75? 'Sangat Cocok' : score>=60? 'Cocok' : score>=40? 'Rata-rata' : 'Kurang Cocok';
+        
+        const tips = [];
+        if(profile1.kua === profile2.kua) tips.push('Kedua personal memiliki KUA sama — stabilitas & kecocokan tinggi.');
+        if(profile1.element === profile2.element) tips.push('Elemen sama — energi serasi.');
+        if((profile1.kua<=4||profile1.kua===9) !== (profile2.kua<=4||profile2.kua===9)) 
+          tips.push('Keduanya berbeda kelompok (East vs West): perhatikan penempatan arah rumah agar saling melengkapi.');
+        
+        document.getElementById('results').innerHTML = `
+          <div>${p1html}</div>
+          <hr />
+          <div>${p2html}</div>
+          <hr />
+          <div class="result-title">Hasil Kecocokan</div>
+          <div style="margin-top:6px"><span class="score">${score}</span> / 100 — <strong>${verdict}</strong></div>
+          <div class="compatibility-meter"><div class="compatibility-fill" style="width:${score}%"></div></div>
+          <div style="margin-top:15px">${tips.length? '<ul>'+tips.map(t=>'<li>'+t+'</li>').join('')+'</ul>' : '<div class="small">Tidak ada tips khusus.</div>'}</div>
+        `;
+        
+        document.getElementById('rejeki-results').innerHTML = renderRejekiAnalysis(profile1);
+        document.getElementById('detail-results').innerHTML = renderDetailAnalysis(profile1);
+        
+        lastSummary = { 
+          mode: 'couple',
+          p1: profile1, 
+          p2: profile2, 
+          score, 
+          verdict, 
+          tips 
+        };
+      } else {
+        document.getElementById('results').innerHTML = `
+          <div class="result-title">Analisis Diri</div>
+          <p>Berikut hasil analisis untuk profil Anda:</p>
+          ${buildProfileHTML(1, date1, gender1, adjust)}
+        `;
+        
+        document.getElementById('rejeki-results').innerHTML = renderRejekiAnalysis(profile1);
+        document.getElementById('detail-results').innerHTML = renderDetailAnalysis(profile1);
+        
+        document.getElementById('single-details').innerHTML = renderSingleAnalysis(profile1);
+        document.getElementById('single-results').style.display = 'block';
+        
+        lastSummary = { 
+          mode: 'single',
+          p1: profile1,
+          score: null,
+          verdict: null,
+          tips: null
+        };
+      }
+      
+      renderCompass(profile1.kua);
+      updateInfoTable(profile1.kua);
+      document.getElementById('lucky-colors').innerHTML = renderLuckyColors(profile1.element);
+    }
+
+    // SVG to image functions
+    function svgElementToImage(svgEl, mimeType='image/jpeg', quality=0.92){
+      return new Promise((resolve,reject)=>{
+        const svgString = new XMLSerializer().serializeToString(svgEl);
+        const blob = new Blob([svgString], {type: 'image/svg+xml;charset=utf-8'});
+        const url = URL.createObjectURL(blob);
+        const img = new Image();
+        img.onload = ()=>{
+          const canvas = document.createElement('canvas');
+          canvas.width = img.width;
+          canvas.height = img.height;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0,0,canvas.width,canvas.height);
+          ctx.drawImage(img,0,0);
+          URL.revokeObjectURL(url);
+          canvas.toBlob((b)=>{ resolve(b); }, mimeType, quality);
+        };
+        img.onerror = (e)=>{ reject(e); };
+        img.src = url;
+      });
+    }
+
+    async function downloadCompassAsJPG(){
+      const svgEl = document.querySelector('#compassSvg svg');
+      if(!svgEl){ alert('Kompas belum dibuat. Klik Hitung dulu.'); return; }
+      try{
+        const blob = await svgElementToImage(svgEl, 'image/jpeg', 0.92);
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'kompas_fengshui.jpg';
+        document.body.appendChild(a); a.click(); a.remove();
+      }catch(err){ console.error(err); alert('Gagal mengunduh kompas. Coba lagi.'); }
+    }
+
+    function downloadSVG(){
+      const svgEl = document.querySelector('#compassSvg svg');
+      if(!svgEl){ alert('Kompas belum dibuat. Klik Hitung dulu.'); return; }
+      const svgString = new XMLSerializer().serializeToString(svgEl);
+      const blob = new Blob([svgString], {type: 'image/svg+xml;charset=utf-8'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'kompas_fengshui.svg';
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+
+    async function downloadSummaryAsJPG(){
+      if(!lastSummary){ alert('Silakan klik "Hitung & Tampilkan" terlebih dahulu.'); return; }
+      
+      let content = '';
+      if (lastSummary.mode === 'couple') {
+        content = `
+          <div style="padding:40px;font-family:Poppins,sans-serif;color:#333;">
+            <h1 style="text-align:center;font-size:32px;color:#4361ee;margin-bottom:30px;">Ringkasan Feng Shui</h1>
+            
+            <div style="display:flex;gap:30px;margin-bottom:30px;">
+              <div style="flex:1;background:#f8f9ff;padding:20px;border-radius:12px;">
+                <h3 style="color:#4361ee;margin-bottom:15px;">Profil 1</h3>
+                <p><strong>Tanggal Lahir:</strong> ${lastSummary.p1.date}</p>
+                <p><strong>Shio:</strong> ${lastSummary.p1.zodiac}</p>
+                <p><strong>KUA:</strong> ${lastSummary.p1.kua}</p>
+                <p><strong>Elemen:</strong> ${lastSummary.p1.element}</p>
+              </div>
+              
+              <div style="flex:1;background:#f8f9ff;padding:20px;border-radius:12px;">
+                <h3 style="color:#4361ee;margin-bottom:15px;">Profil 2</h3>
+                <p><strong>Tanggal Lahir:</strong> ${lastSummary.p2.date}</p>
+                <p><strong>Shio:</strong> ${lastSummary.p2.zodiac}</p>
+                <p><strong>KUA:</strong> ${lastSummary.p2.kua}</p>
+                <p><strong>Elemen:</strong> ${lastSummary.p2.element}</p>
+              </div>
+            </div>
+            
+            <div style="background:#f0f5ff;padding:25px;border-radius:12px;text-align:center;">
+              <h3 style="color:#4361ee;margin-bottom:15px;">Hasil Kecocokan</h3>
+              <div style="font-size:48px;font-weight:700;background:linear-gradient(to right, #4361ee, #3f37c9);-webkit-background-clip:text;background-clip:text;color:transparent;margin:15px 0;">${lastSummary.score} / 100</div>
+              <div style="font-size:24px;font-weight:600;color:#4361ee;">${lastSummary.verdict}</div>
+            </div>
+            
+            <div style="margin-top:30px;">
+              <h3 style="color:#4361ee;margin-bottom:15px;">Tips & Rekomendasi</h3>
+              <ul>
+                ${lastSummary.tips.map(tip => `<li style="margin-bottom:10px;">${tip}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        `;
+      } else {
+        content = `
+          <div style="padding:40px;font-family:Poppins,sans-serif;color:#333;">
+            <h1 style="text-align:center;font-size:32px;color:#4361ee;margin-bottom:30px;">Analisis Feng Shui Personal</h1>
+            
+            <div style="background:#f8f9ff;padding:25px;border-radius:12px;margin-bottom:30px;">
+              <h3 style="color:#4361ee;margin-bottom:15px;">Profil Diri</h3>
+              <p><strong>Tanggal Lahir:</strong> ${lastSummary.p1.date}</p>
+              <p><strong>Shio:</strong> ${lastSummary.p1.zodiac}</p>
+              <p><strong>KUA:</strong> ${lastSummary.p1.kua}</p>
+              <p><strong>Elemen:</strong> ${lastSummary.p1.element}</p>
+            </div>
+            
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:30px;">
+              <div style="background:#f8f9ff;padding:20px;border-radius:12px;">
+                <h3 style="color:#4361ee;margin-bottom:15px;">Arah Penting</h3>
+                <p><strong>Rejeki:</strong> ${kuaInfo[lastSummary.p1.kua].good[0]}, ${kuaInfo[lastSummary.p1.kua].good[1]}</p>
+                <p><strong>Sembahyang:</strong> ${kuaInfo[lastSummary.p1.kua].good[0]}</p>
+                <p><strong>Rumah:</strong> ${kuaInfo[lastSummary.p1.kua].good[1]}</p>
+                <p><strong>Hindari:</strong> ${kuaInfo[lastSummary.p1.kua].bad[0]}, ${kuaInfo[lastSummary.p1.kua].bad[1]}</p>
+              </div>
+              
+              <div style="background:#f8f9ff;padding:20px;border-radius:12px;">
+                <h3 style="color:#4361ee;margin-bottom:15px;">Warna Keberuntungan</h3>
+                <div style="display:flex;gap:10px;margin-top:10px;">
+                  ${elementColors[lastSummary.p1.element].map(color => `
+                    <div style="width:40px;height:40px;border-radius:50%;background:${color};"></div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+            
+            <div style="background:#f0f5ff;padding:25px;border-radius:12px;">
+              <h3 style="color:#4361ee;margin-bottom:15px;">Tips Rejeki & Karir</h3>
+              <p>Fokus pada bidang ${getCareerAdvice(lastSummary.p1.element)}. Manfaatkan arah ${kuaInfo[lastSummary.p1.kua].good[0]} untuk meja kerja. Gunakan aksesoris berwarna ${elementColors[lastSummary.p1.element][0]} untuk menarik energi positif.</p>
+            </div>
+          </div>
+        `;
+      }
+      
+      const tempDiv = document.createElement('div');
+      tempDiv.innerHTML = content;
+      document.body.appendChild(tempDiv);
+      
+      try {
+        const canvas = await html2canvas(tempDiv, {
+          scale: 2,
+          backgroundColor: "#ffffff"
+        });
+        
+        const imgData = canvas.toDataURL('image/jpeg', 0.92);
+        const link = document.createElement('a');
+        link.href = imgData;
+        link.download = 'ringkasan_fengshui.jpg';
+        link.click();
+      } catch (err) {
+        console.error('Error generating image:', err);
+        alert('Gagal membuat gambar ringkasan.');
+      } finally {
+        document.body.removeChild(tempDiv);
+      }
+    }
+
+    async function downloadPDF() {
+      if (!lastSummary) {
+        alert('Silakan klik "Hitung & Tampilkan" terlebih dahulu.');
+        return;
+      }
+      
+      try {
+        // Dynamically import jsPDF
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        
+        // Add title
+        doc.setFontSize(22);
+        doc.setTextColor(67, 97, 238);
+        doc.text('Laporan Feng Shui & Kecocokan', 105, 20, null, null, 'center');
+        
+        doc.setFontSize(12);
+        doc.setTextColor(0, 0, 0);
+        
+        if (lastSummary.mode === 'couple') {
+          // Profile 1
+          doc.setFontSize(16);
+          doc.text('Profil 1', 20, 35);
+          doc.setFontSize(12);
+          doc.text(`Tanggal Lahir: ${lastSummary.p1.date}`, 20, 45);
+          doc.text(`Shio: ${lastSummary.p1.zodiac}`, 20, 55);
+          doc.text(`KUA: ${lastSummary.p1.kua}`, 20, 65);
+          doc.text(`Elemen: ${lastSummary.p1.element}`, 20, 75);
+          
+          // Profile 2
+          doc.setFontSize(16);
+          doc.text('Profil 2', 105, 35);
+          doc.setFontSize(12);
+          doc.text(`Tanggal Lahir: ${lastSummary.p2.date}`, 105, 45);
+          doc.text(`Shio: ${lastSummary.p2.zodiac}`, 105, 55);
+          doc.text(`KUA: ${lastSummary.p2.kua}`, 105, 65);
+          doc.text(`Elemen: ${lastSummary.p2.element}`, 105, 75);
+          
+          // Compatibility
+          doc.setFontSize(16);
+          doc.text('Hasil Kecocokan', 20, 90);
+          doc.setFontSize(32);
+          doc.setTextColor(67, 97, 238);
+          doc.text(`${lastSummary.score} / 100`, 105, 100, null, null, 'center');
+          doc.setFontSize(16);
+          doc.setTextColor(0, 0, 0);
+          doc.text(`Verdict: ${lastSummary.verdict}`, 20, 110);
+          
+          // Tips
+          doc.setFontSize(16);
+          doc.text('Tips & Rekomendasi', 20, 125);
+          doc.setFontSize(12);
+          lastSummary.tips.forEach((tip, i) => {
+            doc.text(`• ${tip}`, 20, 135 + i * 10);
+          });
+        } else {
+          // Single mode
+          doc.setFontSize(16);
+          doc.text('Profil Diri', 20, 35);
+          doc.setFontSize(12);
+          doc.text(`Tanggal Lahir: ${lastSummary.p1.date}`, 20, 45);
+          doc.text(`Shio: ${lastSummary.p1.zodiac}`, 20, 55);
+          doc.text(`KUA: ${lastSummary.p1.kua}`, 20, 65);
+          doc.text(`Elemen: ${lastSummary.p1.element}`, 20, 75);
+          
+          // Directions
+          doc.setFontSize(16);
+          doc.text('Arah Penting', 20, 90);
+          doc.setFontSize(12);
+          doc.text(`Rejeki: ${kuaInfo[lastSummary.p1.kua].good[0]}, ${kuaInfo[lastSummary.p1.kua].good[1]}`, 20, 100);
+          doc.text(`Sembahyang: ${kuaInfo[lastSummary.p1.kua].good[0]}`, 20, 110);
+          doc.text(`Rumah: ${kuaInfo[lastSummary.p1.kua].good[1]}`, 20, 120);
+          doc.text(`Hindari: ${kuaInfo[lastSummary.p1.kua].bad[0]}, ${kuaInfo[lastSummary.p1.kua].bad[1]}`, 20, 130);
+          
+          // Tips
+          doc.setFontSize(16);
+          doc.text('Tips Rejeki & Karir', 20, 145);
+          doc.setFontSize(12);
+          doc.text(`Fokus pada bidang ${getCareerAdvice(lastSummary.p1.element)}.`, 20, 155);
+          doc.text(`Manfaatkan arah ${kuaInfo[lastSummary.p1.kua].good[0]} untuk meja kerja.`, 20, 165);
+          doc.text(`Gunakan aksesoris berwarna ${elementColors[lastSummary.p1.element][0]}.`, 20, 175);
+        }
+        
+        // Save PDF
+        doc.save('laporan_fengshui.pdf');
+      } catch (err) {
+        console.error('Error generating PDF:', err);
+        alert('Gagal membuat PDF. Pastikan library jsPDF tersedia.');
+      }
+    }
+
+    function shareViaWhatsApp() {
+      if (!lastSummary) {
+        alert('Silakan klik "Hitung & Tampilkan" terlebih dahulu.');
+        return;
+      }
+      
+      let text = "🔮 *Hasil Analisis Feng Shui* 🔮\n\n";
+      
+      if (lastSummary.mode === 'couple') {
+        text += `*Profil 1*\n`;
+        text += `Tanggal Lahir: ${lastSummary.p1.date}\n`;
+        text += `Shio: ${lastSummary.p1.zodiac}\n`;
+        text += `KUA: ${lastSummary.p1.kua}\n`;
+        text += `Elemen: ${lastSummary.p1.element}\n\n`;
+        
+        text += `*Profil 2*\n`;
+        text += `Tanggal Lahir: ${lastSummary.p2.date}\n`;
+        text += `Shio: ${lastSummary.p2.zodiac}\n`;
+        text += `KUA: ${lastSummary.p2.kua}\n`;
+        text += `Elemen: ${lastSummary.p2.element}\n\n`;
+        
+        text += `*Kecocokan:* ${lastSummary.score}/100\n`;
+        text += `*Verdict:* ${lastSummary.verdict}\n\n`;
+        
+        text += `*Tips:*\n`;
+        lastSummary.tips.forEach(tip => {
+          text += `• ${tip}\n`;
+        });
+      } else {
+        text += `*Profil Diri*\n`;
+        text += `Tanggal Lahir: ${lastSummary.p1.date}\n`;
+        text += `Shio: ${lastSummary.p1.zodiac}\n`;
+        text += `KUA: ${lastSummary.p1.kua}\n`;
+        text += `Elemen: ${lastSummary.p1.element}\n\n`;
+        
+        text += `*Arah Penting*\n`;
+        text += `Rejeki: ${kuaInfo[lastSummary.p1.kua].good[0]}, ${kuaInfo[lastSummary.p1.kua].good[1]}\n`;
+        text += `Sembahyang: ${kuaInfo[lastSummary.p1.kua].good[0]}\n`;
+        text += `Rumah: ${kuaInfo[lastSummary.p1.kua].good[1]}\n`;
+        text += `Hindari: ${kuaInfo[lastSummary.p1.kua].bad[0]}, ${kuaInfo[lastSummary.p1.kua].bad[1]}\n\n`;
+        
+        text += `*Tips Rejeki & Karir*\n`;
+        text += `Fokus pada bidang ${getCareerAdvice(lastSummary.p1.element)}\n`;
+        text += `Manfaatkan arah ${kuaInfo[lastSummary.p1.kua].good[0]} untuk meja kerja\n`;
+        text += `Gunakan aksesoris berwarna ${elementColors[lastSummary.p1.element][0]}\n`;
+      }
+      
+      const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank');
+    }
+
+    // Event Listeners
+    document.getElementById('calcBtn').addEventListener('click', calculateAndDisplay);
+    
+    document.getElementById('swapBtn').addEventListener('click', ()=>{
+      const d1 = document.getElementById('date1').value;
+      const d2 = document.getElementById('date2').value;
+      const g1 = document.getElementById('gender1').value;
+      const g2 = document.getElementById('gender2').value;
+      document.getElementById('date1').value = d2;
+      document.getElementById('date2').value = d1;
+      document.getElementById('gender1').value = g2;
+      document.getElementById('gender2').value = g1;
+      calculateAndDisplay();
+    });
+    
+    document.getElementById('resetBtn').addEventListener('click', ()=>{
+      document.getElementById('date1').value = '1975-06-11';
+      document.getElementById('gender1').value = 'male';
+      document.getElementById('date2').value = '1990-01-01';
+      document.getElementById('gender2').value = 'male';
+      document.getElementById('results').innerHTML = '';
+      document.getElementById('compassSvg').innerHTML = '';
+      document.getElementById('infoTable').innerHTML = '';
+      document.getElementById('single-results').style.display = 'none';
+      lastSummary = null;
+    });
+    
+    document.getElementById('downloadCompassBtn').addEventListener('click', downloadCompassAsJPG);
+    document.getElementById('downloadCompassSVGBtn').addEventListener('click', downloadSVG);
+    document.getElementById('downloadSummaryBtn').addEventListener('click', downloadSummaryAsJPG);
+    document.getElementById('downloadPDFBtn').addEventListener('click', downloadPDF);
+    document.getElementById('shareWhatsAppBtn').addEventListener('click', shareViaWhatsApp);
+    
+    // Tab switching
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        
+        tab.classList.add('active');
+        const tabId = tab.getAttribute('data-tab');
+        document.getElementById(`${tabId}-content`).classList.add('active');
+      });
+    });
+    
+    // Mode switching
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentMode = btn.getAttribute('data-mode');
+        
+        if (currentMode === 'single') {
+          document.getElementById('profile2-section').style.display = 'none';
+          document.getElementById('single-results').style.display = 'block';
+        } else {
+          document.getElementById('profile2-section').style.display = 'block';
+          document.getElementById('single-results').style.display = 'none';
+        }
+        
+        calculateAndDisplay();
+      });
+    });
+    
+    // Initial calculation
+    calculateAndDisplay();
+  </script>
+</body>
+</html>
